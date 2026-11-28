@@ -126,12 +126,23 @@ without more interruptions.
 The Developer ID Application certificate must be present in the Keychain as
 well, otherwise `codesign` fails with "no identity found" even though the
 certificate still exists in the Apple Developer account. Renew it there and
-add the downloaded `.cer` back to the login Keychain; notarization additionally
-needs an app-specific password:
+add the downloaded `.cer` back to the login Keychain; Xcode can issue the
+certificate and its private key directly from
+**Settings → Accounts → Manage Certificates → + → Developer ID Application**.
+
+Notarization accepts an App Store Connect API key, which avoids the
+app-specific password and the Keychain profile entirely:
 
 ```sh
-xcrun notarytool store-credentials <profile-name>
+xcrun notarytool submit MyApp.zip \
+  --key ~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8 \
+  --key-id <KEY_ID> \
+  --issuer <ISSUER_ID> \
+  --wait
 ```
+
+The key file stays in `~/.appstoreconnect/private_keys/` with mode `600`; only
+the private key is sensitive, the issuer ID is only an identifier.
 
 Check both before starting a release:
 
