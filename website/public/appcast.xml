@@ -6,14 +6,29 @@
         <description>Updates for App Helper.</description>
         <language>en</language>
         <item>
+            <title>3.2.3</title>
+            <pubDate>Sat, 28 Nov 2026 14:06:49 +0800</pubDate>
+            <link>https://owenzhao.github.io/App-Helper/</link>
+            <sparkle:version>109</sparkle:version>
+            <sparkle:shortVersionString>3.2.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper.zip" length="2734294" type="application/octet-stream"/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper109-108.delta" sparkle:deltaFrom="108" length="282550" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="o4CRdUZCuTzzAh9CeFZ/kVOKRG6AoqKm+6eQbqolE3PJCbXkWIEycuKNq7Oz0bAh4FwwMh69iQbgtIwDU7wRDg=="/>
+                <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper109-107.delta" sparkle:deltaFrom="107" length="650058" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="bNx9OjK1ciiQInR1c0nsOcUljXfPFkkwTgklZOfcJwG6rJ2IKZsD4nq1KN98qxMTjRLrKL9+62SobVQkaShrCQ=="/>
+                <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper109-106.delta" sparkle:deltaFrom="106" length="669002" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="mb23sadRiDlheVR1WtZj2MB1cR7u765BGXbT/MYakd3+wlnnIpVt4bFJupipPhrbox7V1J7XuP0LSGoil4ruBQ=="/>
+                <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper109-102.delta" sparkle:deltaFrom="102" length="708682" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="q8QQfAxpM9Q2jwUA+Md0QWSbDsccGfpnWWmpQRE83AQsXd71DE/ZVDMqu8sJQrqdEv+ZLzZds7Y25FSeiQeUAA=="/>
+                <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper109-101.delta" sparkle:deltaFrom="101" length="703706" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="FfvYgGYMqrDzVfz8D2Dt/Gt3B7m16Sbv5hESTpmZJ2A0WjWltyBASTEtWHu6EJBOoeKtL6orV4G6mw1QiGlwAA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>3.2.2</title>
             <pubDate>Sat, 14 Nov 2026 21:27:25 +0800</pubDate>
             <link>https://owenzhao.github.io/App-Helper/</link>
             <sparkle:version>108</sparkle:version>
             <sparkle:shortVersionString>3.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://owenzhao.github.io/App-Helper/App.Helper.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.2/App.Helper.zip" length="2521452" type="application/octet-stream" sparkle:edSignature="m2UjG4+zRS07A+QOvGCPpNVEcq3yLoNOD9SfKrLUIPVWIbKSlbQRxvPjKhl2X50kId5f3okX4nG+iHh8Wk7RCA=="/>
+            <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper-3.2.2.zip" length="2521452" type="application/octet-stream"/>
             <sparkle:deltas>
                 <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.2/App.Helper108-107.delta" sparkle:deltaFrom="107" length="384278" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="DBz3O5SaWfc0TRbb6sG3H2ghEUto9vXn+DTYEkQWTypDtgs4ZpTAugVt1p+S9HDi6KCjxjHF4qZcPbplIlUlAQ=="/>
                 <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.2/App.Helper108-106.delta" sparkle:deltaFrom="106" length="456086" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="fDJkU1TKhNmnQlBMHofa84xnMNp2sa9QZsBYmRR/Ht0FruIsoKiMlLqIIpDyk2/LVIZ3vL1Q2Wrl4A65ZKoIAA=="/>
@@ -29,22 +44,13 @@
             <sparkle:version>107</sparkle:version>
             <sparkle:shortVersionString>3.2.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.2/App.Helper-3.2.1.zip" length="2548635" type="application/octet-stream" sparkle:edSignature="wYcyVMOxualHfOKcwPlzcy2eiVi6TMRg8UuuNcc4qtsDMOy2GUekgwk9b5BQrZQYXZm8v7eWIUM1MN6bvmriAg=="/>
+            <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.3/App.Helper-3.2.1.zip" length="2548635" type="application/octet-stream"/>
             <sparkle:deltas>
                 <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.1/App.Helper107-106.delta" sparkle:deltaFrom="106" length="84514" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="RWSLRyIlsNOurhjeQWoXGnAEkauVcUoEgt84h2E3JWvDB76IFOmTeM3647Ioi4Gr26ZNpGhlxfVi/cvZ3zETAA=="/>
                 <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.1/App.Helper107-102.delta" sparkle:deltaFrom="102" length="149926" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="FQhlOLaNmuTNGlkfp/FOy/NR38cTKjY47ktQDwn+oVNOD2LPXeDAxX8DvvV+UXf6vukAztw0237lKgBgNdr7AA=="/>
                 <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.1/App.Helper107-101.delta" sparkle:deltaFrom="101" length="148234" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="omCbQywa23tJj/K0Dh9vd/BKsI4UEhBc6rpuWlcphNyqveAh1+sRI07xxSupymMvgeqnuERkMcwKNgrV8pTGDw=="/>
                 <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.1/App.Helper107-100.delta" sparkle:deltaFrom="100" length="176902" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="8qxCuUoxcyphff201uXf3M5oEoWxDCk227jAo8wR3+sy48u6pM/BHaQ9MYzBywNXP/2VHdafgOkNJ4aqz+hQCw=="/>
             </sparkle:deltas>
-        </item>
-        <item>
-            <title>3.2.0</title>
-            <pubDate>Sat, 14 Nov 2026 20:58:41 +0800</pubDate>
-            <link>https://owenzhao.github.io/App-Helper/</link>
-            <sparkle:version>106</sparkle:version>
-            <sparkle:shortVersionString>3.2.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/owenzhao/App-Helper/releases/download/%E5%8F%91%E5%B8%833.2.2/App.Helper-3.2.0.zip" length="2467147" type="application/octet-stream" sparkle:edSignature="MEMgiO3VJnlSdG5ZfSE5Z9xjEtBsPWE5e9FnDvYTdc6ZcsR+gyrDC0+WtJ+URh0fLBzz6caGWaDK7m/LmXW7Dw=="/>
         </item>
     </channel>
 </rss>
