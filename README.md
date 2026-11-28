@@ -176,6 +176,95 @@ Check both before starting a release:
 security find-identity -v -p codesigning
 ```
 
+## Release signing notes
+
+Four things about signing a release build that are easy to get wrong, produce
+confusing failures, and cost a long time to diagnose.
+
+### A locked screen makes signing hang forever
+
+macOS defers private-key operations in the login Keychain while the screen is
+locked. `codesign` then blocks inside `SecKeyCreateSignature` and never
+returns — no output, no error, no timeout. The build is waiting, not failing.
+The same happens to `generate_appcast` when it reads the Sparkle key from the
+Keychain.
+
+Keep the signing key in a separate Keychain that is unlocked with a known
+password, and point the build at it:
+
+```sh
+security create-keychain -p <password> ~/.appstoreconnect/signing/app-helper.keychain-db
+security unlock-keychain -p <password> ~/.appstoreconnect/signing/app-helper.keychain-db
+security import developer-id.p12 -k ~/.appstoreconnect/signing/app-helper.keychain-db -P <p12 password> -A
+```
+
+`-A` lets any application use the key, which is what removes the
+authorization prompt — only do that for a key that is safe to use unattended.
+
+```sh
+xcodebuild -project "App Helper.xcodeproj" -scheme "App Helper" \
+  -configuration Release -derivedDataPath <derived-data> \
+  CODE_SIGN_STYLE=Manual \
+  CODE_SIGN_IDENTITY="Developer ID Application" \
+  DEVELOPMENT_TEAM=96NM39SGJ5 \
+  OTHER_CODE_SIGN_FLAGS="--keychain ~/.appstoreconnect/signing/app-helper.keychain-db" \
+  build
+```
+
+### Xcode adds `--timestamp=none` to manual Developer ID signing
+
+The signature then has no secure timestamp, and notarization rejects the
+submission with "The signature does not include a secure timestamp" and "The
+binary is not signed with a valid Developer ID certificate". The same build
+also leaves the components inside `Sparkle.framework` with the upstream
+ad-hoc signatures.
+
+Re-sign the nested code after the Xcode build, from the inside out, with
+`--timestamp`, giving every item the same designated requirement:
+
+```sh
+codesign --force --sign <SHA1> --keychain <keychain> --timestamp \
+  --options runtime --requirements "<designated requirement>" <item>
+```
+
+Order: the XPC services, then `Updater.app`, then `Autoupdate`, then
+`Sparkle.framework`, then the app bundle **last** — signing the outer bundle
+re-seals the inner signatures.
+
+### The release build must not carry `com.apple.security.get-task-allow`
+
+Xcode injects it because `CODE_SIGN_INJECT_BASE_ENTITLEMENTS` defaults to
+`YES`, and notarization rejects it with "The executable requests the
+com.apple.security.get-task-allow entitlement". Build with
+`CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO`; the entitlements then match the
+previous release exactly.
+
+### `generate_appcast` can silently strip signatures from existing entries
+
+If the signing key does not match the `SUPublicEDKey` in the app, it refuses
+to sign the new archive *and* drops the `sparkle:edSignature` of the entries
+it rewrites. The feed still looks complete, but every complete archive in it
+is unsigned and no installed client can install an update. Verify the key
+first (see above) and keep a copy of the current `appcast.xml` so it can be
+restored.
+
+### Checks before publishing
+
+```sh
+# every executable carries a Developer ID signature and a secure timestamp
+find "App Helper.app" -type f -perm -111 | while read -r f; do
+  file -b "$f" | grep -q Mach-O && \
+    codesign -dv --verbose=4 "$f" 2>&1 | grep -E 'Authority=|Timestamp='
+done
+
+# notarized and stapled
+xcrun stapler staple "App Helper.app"
+spctl -a -vvv -t exec "App Helper.app"   # expect: accepted / Notarized Developer ID
+
+# the feed still signs every enclosure
+curl -fsSL "https://owenzhao.github.io/App-Helper/appcast.xml" | grep -c 'sparkle:edSignature'
+```
+
 ## Suggestions
 If you have other rules you want to apply, please file them on Github issues.
 
