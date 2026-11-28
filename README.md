@@ -74,7 +74,7 @@ To publish a new direct-download build:
 
    ```sh
    generate_appcast \
-     --account ed25519 \
+     --ed-key-file /path/to/sparkle-ed25519.key \
      --download-url-prefix "https://github.com/owenzhao/App-Helper/releases/download/发布X.Y.Z/" \
      --link "https://owenzhao.github.io/App-Helper/" \
      /path/to/app-helper-release-archives
@@ -105,23 +105,49 @@ xcodebuild -project Sparkle.xcodeproj -scheme generate_appcast \
   MACOSX_DEPLOYMENT_TARGET=12.0 build
 ```
 
-The matching private EdDSA key is stored only in the login Keychain under the
-account `ed25519` (the item is labelled "Private key for signing Sparkle
-updates"); never commit or upload it.
-
-`--account` takes the Keychain *account* of the key, which is `ed25519` — an
-earlier version of this file named it `com.parussoft.app-helper.sparkle`, and
-that account does not exist, so the documented command failed to find the key.
-Look the item up by account rather than by name:
+The matching private EdDSA key is a 32-byte Ed25519 seed, base64-encoded. Its
+public key **must** equal the `SUPublicEDKey` embedded in `App Helper/Info.plist`:
 
 ```sh
-security find-generic-password -a ed25519
+grep -A1 SUPublicEDKey "App Helper/Info.plist"
 ```
 
-Reading the key makes macOS ask for the login Keychain password, because the
-Keychain item's ACL only trusts the Sparkle tooling that created it. Approve
-the `generate_appcast` prompt with **Always Allow** so the release can finish
-without more interruptions.
+If the two do not match, `generate_appcast` refuses to sign the archive *and
+drops the `sparkle:edSignature` of the existing entries it rewrites*, which
+breaks the update channel for every installed client. Always check the key
+before letting `generate_appcast` touch the live `appcast.xml`.
+
+Pass the key as a file rather than a Keychain account:
+
+```sh
+generate_appcast \
+  --ed-key-file /path/to/sparkle-ed25519.key \
+  --download-url-prefix "https://github.com/owenzhao/App-Helper/releases/download/发布X.Y.Z/" \
+  --link "https://owenzhao.github.io/App-Helper/" \
+  /path/to/app-helper-release-archives
+```
+
+The key file holds the base64 seed as a single line with no trailing newline.
+Two reasons to prefer `--ed-key-file`:
+
+- The Keychain item that Sparkle's tooling reads is subject to the login
+  Keychain's ACL, so reading it pops an approval dialog, and on a machine
+  whose screen is locked macOS defers the private-key operation indefinitely
+  — `generate_appcast` then hangs forever with no output.
+- The Keychain may also hold *other* Sparkle keys (for example an `ed25519`
+  account belonging to a different app). Using the wrong one silently
+  breaks the feed as described above, and the damage only shows up after the
+  feed has already been published.
+
+Verify a candidate key before using it — re-signing a known archive has to
+reproduce the signature already recorded in the previous `appcast.xml`:
+
+```sh
+sign_update --ed-key-file /path/to/sparkle-ed25519.key App.Helper-3.2.2.zip
+# the edSignature it prints must be identical to the one in appcast.xml
+```
+
+Keep the key file out of the repository; never commit or upload it.
 
 The Developer ID Application certificate must be present in the Keychain as
 well, otherwise `codesign` fails with "no identity found" even though the
