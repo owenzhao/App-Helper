@@ -1,1 +1,1 @@
-App Helper 3.2.2 updates the Sparkle update framework to 2.10.0, which fixes delta updates on macOS 27 and fixes the update check falling back to a full download when the server reports no content size.
+App Helper 3.2.3 aligns the popover with its menu bar icon, so the panel now opens directly under the icon instead of drifting to the side, and refreshes the Simplified Chinese translation with 32 corrected strings, including the real system names for the Open and Save Panel Service and Monitor Control, and consistent macOS terminology for sleep, display, and appearance.

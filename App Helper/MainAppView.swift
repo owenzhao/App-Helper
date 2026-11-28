@@ -2,7 +2,22 @@
 // 主界面显示在菜单栏弹出面板中。
 import SwiftUI
 
+/// 弹出面板的目标尺寸。
+///
+/// 屏幕可用高度不足时（例如屏幕本身较矮，或 Dock 占位较大），
+/// 面板需要整体缩短，否则底部会压到 Dock 上、最后一行被裁掉。
+/// 用 ObservableObject 持有，是为了让 AppDelegate 调整尺寸时
+/// 不必重建 hosting controller，从而保留 `currentTab` 等视图状态。
+final class PopoverSizing: ObservableObject {
+  @Published var contentSize: CGSize
+
+  init(contentSize: CGSize) {
+    self.contentSize = contentSize
+  }
+}
+
 struct MainAppView: View {
+  @ObservedObject var sizing: PopoverSizing
   @StateObject private var logProvider = LogProvider.shared
   @State private var currentTab: AHTab = .rules
 
@@ -66,6 +81,6 @@ struct MainAppView: View {
       .padding(.horizontal, 16)
       .padding(.vertical, 10)
     }
-    .frame(width: 560, height: 700)
+    .frame(width: sizing.contentSize.width, height: sizing.contentSize.height)
   }
 }
