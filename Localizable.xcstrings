@@ -18,7 +18,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "另一个功能关闭时，可以复用它占用的快捷键；若重新启用该功能，相同快捷键会被拦下。"
+            "value" : "当另一个功能处于关闭状态时，它的快捷键可以被复用；若重新启用该功能，系统会阻止设置相同的快捷键。"
           }
         }
       }
@@ -72,7 +72,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法清理%@。"
+            "value" : "无法清理 %@。"
           }
         }
       }
@@ -82,7 +82,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法退出%@。"
+            "value" : "无法退出 %@。"
           }
         }
       }
@@ -126,7 +126,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检查更新..."
+            "value" : "检查更新…"
           }
         }
       }
@@ -137,7 +137,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检查..."
+            "value" : "检查…"
           }
         }
       }
@@ -169,7 +169,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "清理%@剩余。"
+            "value" : "已清理 %@ 残留。"
           }
         }
       }
@@ -180,7 +180,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "清理Safari仍然咄咄逼人"
+            "value" : "彻底清理 Safari 残留"
           }
         }
       }
@@ -191,7 +191,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当应用程序退出时，清理剩余的网页内容"
+            "value" : "当应用退出时，清理残留的网页内容进程"
           }
         }
       }
@@ -256,7 +256,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每日的"
+            "value" : "每天"
           }
         }
       }
@@ -267,7 +267,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示器"
+            "value" : "显示"
           }
         }
       }
@@ -278,7 +278,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启用锁屏快捷键"
+            "value" : "启用锁定屏幕快捷键"
           }
         }
       }
@@ -322,7 +322,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当应用程序退出时，强制退出打开和保存面板服务"
+            "value" : "当应用退出时，强制退出 Open and Save Panel Service"
           }
         }
       }
@@ -333,7 +333,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当Xcode退出时强制退出SourceKitService"
+            "value" : "当 Xcode 退出时强制退出 SourceKitService"
           }
         }
       }
@@ -388,7 +388,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "任意应用退出后结束打开与存储面板服务。"
+            "value" : "任意应用退出后结束 Open and Save Panel Service。"
           }
         }
       }
@@ -399,7 +399,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "锁屏"
+            "value" : "锁定屏幕"
           }
         }
       }
@@ -410,7 +410,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "锁屏快捷键"
+            "value" : "锁定屏幕快捷键"
           }
         }
       }
@@ -465,7 +465,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "监控 Xcode 高 CPU 使用率。（超过 %@，持续 %@ 秒。）"
+            "value" : "监控 Xcode CPU 占用过高。（占用率超过 %@，持续 %@ 秒。）"
           }
         }
       }
@@ -487,7 +487,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有显示"
+            "value" : "无显示器"
           }
         }
       }
@@ -531,7 +531,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用户不允许通知。 请检查您的系统偏好设置。"
+            "value" : "用户不允许通知。请检查你的系统设置。"
           }
         }
       }
@@ -564,7 +564,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "好的"
+            "value" : "好"
           }
         }
       }
@@ -597,7 +597,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "操作超時"
+            "value" : "操作超时"
           }
         }
       }
@@ -650,7 +650,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出%@"
+            "value" : "退出 %@"
           }
         }
       }
@@ -661,7 +661,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "刷新HDR状态"
+            "value" : "刷新 HDR 状态"
           }
         }
       }
@@ -716,7 +716,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当“系统偏好设置”应用退出时，重新启动“监视器”控制"
+            "value" : "当系统设置应用退出时，重新启动 Monitor Control"
           }
         }
       }
@@ -814,7 +814,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自我启动后启动其他应用程序"
+            "value" : "本应用启动后自动运行其他应用"
           }
         }
       }
@@ -847,7 +847,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "系统休眠"
+            "value" : "系统睡眠"
           }
         }
       }
@@ -858,7 +858,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该快捷键已被另一个已启用的操作占用。"
+            "value" : "该快捷键已被另一个操作占用。"
           }
         }
       }
@@ -902,7 +902,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "切换系统颜色主题"
+            "value" : "切换系统外观"
           }
         }
       }
@@ -946,7 +946,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不存在"
+            "value" : "不可用"
           }
         }
       }
@@ -957,7 +957,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "持续监控 Xcode 的 CPU 占用，超过阈值后自动清理。"
+            "value" : "持续监控 Xcode 的 CPU 占用，持续高于阈值时自动清理。"
           }
         }
       }
@@ -990,7 +990,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写入 Finder 设置并保持。"
+            "value" : "写入 Finder 设置，重启后依然生效。"
           }
         }
       }
@@ -1000,7 +1000,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xcode使用高CPU！"
+            "value" : "Xcode CPU 占用过高！"
           }
         }
       }
