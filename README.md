@@ -74,7 +74,7 @@ To publish a new direct-download build:
 
    ```sh
    generate_appcast \
-     --account com.parussoft.app-helper.sparkle \
+     --account ed25519 \
      --download-url-prefix "https://github.com/owenzhao/App-Helper/releases/download/发布X.Y.Z/" \
      --link "https://owenzhao.github.io/App-Helper/" \
      /path/to/app-helper-release-archives
@@ -106,7 +106,38 @@ xcodebuild -project Sparkle.xcodeproj -scheme generate_appcast \
 ```
 
 The matching private EdDSA key is stored only in the login Keychain under the
-account `com.parussoft.app-helper.sparkle`; never commit or upload it.
+account `ed25519` (the item is labelled "Private key for signing Sparkle
+updates"); never commit or upload it.
+
+`--account` takes the Keychain *account* of the key, which is `ed25519` — an
+earlier version of this file named it `com.parussoft.app-helper.sparkle`, and
+that account does not exist, so the documented command failed to find the key.
+Look the item up by account rather than by name:
+
+```sh
+security find-generic-password -a ed25519
+```
+
+Reading the key makes macOS ask for the login Keychain password, because the
+Keychain item's ACL only trusts the Sparkle tooling that created it. Approve
+the `generate_appcast` prompt with **Always Allow** so the release can finish
+without more interruptions.
+
+The Developer ID Application certificate must be present in the Keychain as
+well, otherwise `codesign` fails with "no identity found" even though the
+certificate still exists in the Apple Developer account. Renew it there and
+add the downloaded `.cer` back to the login Keychain; notarization additionally
+needs an app-specific password:
+
+```sh
+xcrun notarytool store-credentials <profile-name>
+```
+
+Check both before starting a release:
+
+```sh
+security find-identity -v -p codesigning
+```
 
 ## Suggestions
 If you have other rules you want to apply, please file them on Github issues.
