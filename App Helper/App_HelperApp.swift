@@ -383,6 +383,7 @@ struct App_HelperApp: App {
 enum AHTab: String, CaseIterable, Identifiable {
   case rules
   case logs
+  case advanced
 
   var id: Self { self }
 
@@ -392,6 +393,8 @@ enum AHTab: String, CaseIterable, Identifiable {
       return NSLocalizedString("Rules", comment: "Rules tab title")
     case .logs:
       return NSLocalizedString("Logs", comment: "Logs tab title")
+    case .advanced:
+      return NSLocalizedString("Advanced", comment: "Advanced tab title")
     }
   }
 }

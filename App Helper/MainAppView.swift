@@ -60,6 +60,8 @@ struct MainAppView: View {
         case .logs:
           LogView()
             .environment(\.managedObjectContext, logProvider.container.viewContext)
+        case .advanced:
+          AdvancedView()
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)

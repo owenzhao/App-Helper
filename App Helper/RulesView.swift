@@ -441,7 +441,7 @@ extension RulesView {
 }
 
 // MARK: - Row Components
-private struct AHRuleToggle: View {
+struct AHRuleToggle: View {
   let title: String
   let subtitle: String
   let systemImage: String

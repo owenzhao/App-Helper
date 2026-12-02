@@ -34,6 +34,17 @@
         }
       }
     },
+    "Advanced" : {
+      "comment" : "Advanced tab title",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高级"
+          }
+        }
+      }
+    },
     "Also clean up Safari-related leftovers more aggressively." : {
       "comment" : "Rule subtitle: Safari remains",
       "localizations" : {
@@ -83,6 +94,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法退出 %@。"
+          }
+        }
+      }
+    },
+    "Can not update the transparency indicator: %@" : {
+      "comment" : "Log entry when the transparency indicator operation failed",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法修改透明度指示器：%@"
           }
         }
       }
@@ -360,6 +382,17 @@
         }
       }
     },
+    "Hid the transparency indicator." : {
+      "comment" : "Log entry after hiding the transparency indicator",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已隐藏透明度指示器。"
+          }
+        }
+      }
+    },
     "Hide Desktop." : {
       "comment" : "Command: hide the desktop icons",
       "localizations" : {
@@ -367,6 +400,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐藏桌面。"
+          }
+        }
+      }
+    },
+    "Hide Transparency Indicator" : {
+      "comment" : "Button to hide the macOS transparency indicator",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏透明度指示器"
+          }
+        }
+      }
+    },
+    "Hides the blue indicator that appears when an app reads your screen or clipboard. Asks for your administrator password and takes effect after you restart the Mac." : {
+      "comment" : "Toggle subtitle explaining the transparency indicator",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏 App 读取屏幕或剪贴板时出现的蓝色指示器。需要输入管理员密码，重启 Mac 后才会生效。"
           }
         }
       }
@@ -591,6 +646,17 @@
         }
       }
     },
+    "Operation Failed" : {
+      "comment" : "Alert title when the advanced operation failed",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作失败"
+          }
+        }
+      }
+    },
     "Operation timeout" : {
       "comment" : "Shell operation takes too long time.",
       "localizations" : {
@@ -721,6 +787,28 @@
         }
       }
     },
+    "Restart Required" : {
+      "comment" : "Alert title asking the user to restart the Mac",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要重启"
+          }
+        }
+      }
+    },
+    "Restart your Mac to apply this change." : {
+      "comment" : "Alert message asking the user to restart the Mac",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请重启 Mac 以使更改生效。"
+          }
+        }
+      }
+    },
     "restarted" : {
       "comment" : "Log action: an app was restarted",
       "localizations" : {
@@ -728,6 +816,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已重启"
+          }
+        }
+      }
+    },
+    "Restored the transparency indicator." : {
+      "comment" : "Log entry after restoring the transparency indicator",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已恢复透明度指示器。"
           }
         }
       }
@@ -863,6 +962,17 @@
         }
       }
     },
+    "The administrator password was not accepted, or the change could not be applied." : {
+      "comment" : "Alert message when the advanced operation failed",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理员密码未通过，或更改未能应用。"
+          }
+        }
+      }
+    },
     "This deletes every log entry and cannot be undone." : {
       "comment" : "Clear logs confirmation message",
       "localizations" : {
@@ -870,6 +980,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这将删除全部日志记录，且无法撤销。"
+          }
+        }
+      }
+    },
+    "This feature requires macOS 27.3 or later." : {
+      "comment" : "Advanced section footer when the system is too old",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此功能需要 macOS 27.3 或更高版本。"
           }
         }
       }
@@ -903,6 +1024,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切换系统外观"
+          }
+        }
+      }
+    },
+    "Transparency Indicator" : {
+      "comment" : "Advanced row label: transparency indicator",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透明度指示器"
           }
         }
       }
