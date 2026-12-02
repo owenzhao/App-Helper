@@ -10,64 +10,74 @@ import SwiftUI
 
 // MARK: - Transparency Indicator
 
-/// macOS 27.3 起新增的「应用控制透明度指示器」：当 App 读取屏幕或剪贴板时，
-/// 屏幕顶部会出现一个蓝色指示器。系统没有提供关闭开关，只能改写 FeatureFlags
-/// 里 TCC 域的默认值，写入后需要重启 Mac 才会生效。
+/// macOS 27.3 起新增的「应用控制透明度指示器」：当一个 App 通过「系统与 App 保护覆盖」
+/// 控制另一个 App 时，菜单栏会常驻一个蓝色胶囊。
+///
+/// 系统没有提供关闭开关，社区方案是关掉两层东西：
+/// 1. 不让 liveactivitiesd 为 AXVisualSupportAgent 发放 Live Activity（蓝色胶囊本身）；
+/// 2. 隐藏 AXVisualSupportAgent 自己的菜单栏状态项（beta 3 之后残留的白色小图标）。
+///
+/// 两处都是当前用户自己的偏好，不需要管理员权限，但都要重启 Mac 才会生效。
 enum TransparencyIndicator {
-  static let domain = "/Library/Preferences/FeatureFlags/Domain/TCC"
-  static let key = "AX_TRANSPARENCY_INDICATOR"
+  /// liveactivitiesd 的授权记录：0 = 不允许该 App 发起 Live Activity。
+  private static let liveActivitiesDomain = "com.apple.liveactivitiesd"
+  /// 发起 Live Activity 的系统组件。
+  private static let agentID = "com.apple.accessibility.AXVisualSupportAgent"
+  /// AXVisualSupportAgent 自己的偏好域，存放菜单栏状态项的可见性。
+  private static let agentDomain = "com.apple.accessibility.AXVisualSupportAgent"
+  /// 菜单栏状态项的可见性键。
+  private static let statusItemKey = "NSStatusItem VisibleCC Item-0"
 
-  /// 该指示器从 macOS 27.3 开始存在，更低的版本没有开关可写。
+  /// 该指示器从 macOS 27.3 开始存在，更低的版本没有可关的东西。
   static let minimumVersion = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
 
   static var isSupported: Bool {
     ProcessInfo.processInfo.isOperatingSystemAtLeast(minimumVersion)
   }
 
-  /// 读取开关当前的状态。读取不需要管理员权限。
+  /// 读取当前状态。两处都关掉才算隐藏。
   static func isHidden() -> Bool {
-    let result = shellStatus("/usr/bin/defaults read \(domain) \(key)")
+    let liveActivity = shellStatus("/usr/bin/defaults read \(liveActivitiesDomain) AppAuthorizationRecords")
+    let statusItem = shellStatus("/usr/bin/defaults -currentHost read \(agentDomain)")
 
-    if result.status == 0 {
-      // 输出形如 { Enabled = 0; }
-      let output = result.output.lowercased()
-      guard let range = output.range(of: "enabled = ") else { return false }
-      return output[range.upperBound...].prefix { $0 == "0" || $0 == "1" } == "0"
-    }
+    let liveActivityOff = boolValue(in: liveActivity.output, key: agentID) == false
+    let statusItemOff = boolValue(in: statusItem.output, key: statusItemKey) == false
 
-    // 键或域不存在，说明系统保持默认行为，也就是指示器仍然显示
-    return false
+    return liveActivityOff && statusItemOff
   }
 
-  /// 写入或删除开关，需要管理员权限。
+  /// 写入或恢复开关。
   /// - Returns: 成功返回 nil，失败返回错误描述。
   static func setHidden(_ hidden: Bool) -> String? {
-    let command: String
+    let commands: [String]
     if hidden {
-      command = """
-      /bin/mkdir -p /Library/Preferences/FeatureFlags/Domain && \
-      /usr/bin/defaults write \(domain) \(key) -dict Enabled -bool false
-      """
+      commands = [
+        "/usr/bin/defaults write \(liveActivitiesDomain) AppAuthorizationRecords -dict-add \(agentID) -int 0",
+        "/usr/bin/defaults -currentHost write \(agentDomain) \"\(statusItemKey)\" -bool false"
+      ]
     } else {
-      command = "/usr/bin/defaults delete \(domain) \(key)"
+      commands = [
+        "/usr/bin/defaults write \(liveActivitiesDomain) AppAuthorizationRecords -dict-add \(agentID) -int 1",
+        "/usr/bin/defaults -currentHost delete \(agentDomain) \"\(statusItemKey)\""
+      ]
     }
 
-    let script = "do shell script \"\(escapeForAppleScript(command))\" with administrator privileges"
-    let result = runOsascript(script)
+    for command in commands {
+      let result = shellStatus(command)
+      if result.status != 0 {
+        return result.output.trimmingCharacters(in: .whitespacesAndNewlines)
+      }
+    }
 
-    if result.status == 0 { return nil }
-
-    // 删除一个本来就不存在的键不算失败
-    if hidden == false, result.output.contains("Could not find key") { return nil }
-
-    return result.output.trimmingCharacters(in: .whitespacesAndNewlines)
+    return nil
   }
 
-  /// AppleScript 字符串字面量里的转义
-  private static func escapeForAppleScript(_ value: String) -> String {
-    value
-      .replacingOccurrences(of: "\\", with: "\\\\")
-      .replacingOccurrences(of: "\"", with: "\\\"")
+  /// 从 `defaults read` 的输出里取布尔值，形如 `"key" = 0;`。
+  private static func boolValue(in output: String, key: String) -> Bool? {
+    guard let range = output.range(of: "\"\(key)\" = ") else { return nil }
+    let digits = output[range.upperBound...].prefix { $0.isNumber }
+    guard let value = Int(digits) else { return nil }
+    return value != 0
   }
 }
 
@@ -104,7 +114,7 @@ private extension AdvancedView {
       AHRuleToggle(
         title: NSLocalizedString("Hide Transparency Indicator", comment: "Toggle to hide the macOS transparency indicator"),
         subtitle: NSLocalizedString(
-          "Hides the blue indicator that appears when an app reads your screen or clipboard. Asks for your administrator password and takes effect after you restart the Mac.",
+          "Hides the blue indicator that appears when an app controls another app. Takes effect after you log out or restart the Mac.",
           comment: "Toggle subtitle explaining the transparency indicator"
         ),
         systemImage: "eye.slash",
@@ -160,8 +170,8 @@ private extension AdvancedView {
           : NSLocalizedString("Restored the transparency indicator.", comment: "Log entry after restoring the transparency indicator"))
 
         notice = AdvancedNotice(
-          title: NSLocalizedString("Restart Required", comment: "Alert title asking the user to restart the Mac"),
-          message: NSLocalizedString("Restart your Mac to apply this change.", comment: "Alert message asking the user to restart the Mac")
+          title: NSLocalizedString("Log Out or Restart", comment: "Alert title asking the user to log out or restart the Mac"),
+          message: NSLocalizedString("Log out or restart your Mac to apply this change.", comment: "Alert message asking the user to log out or restart the Mac")
         )
       }
     }

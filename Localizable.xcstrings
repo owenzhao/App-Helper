@@ -415,13 +415,13 @@
         }
       }
     },
-    "Hides the blue indicator that appears when an app reads your screen or clipboard. Asks for your administrator password and takes effect after you restart the Mac." : {
+    "Hides the blue indicator that appears when an app controls another app. Takes effect after you log out or restart the Mac." : {
       "comment" : "Toggle subtitle explaining the transparency indicator",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "隐藏 App 读取屏幕或剪贴板时出现的蓝色指示器。需要输入管理员密码，重启 Mac 后才会生效。"
+            "value" : "隐藏 App 控制其他 App 时出现在菜单栏的蓝色指示器。注销或重启 Mac 后才会生效。"
           }
         }
       }
@@ -787,24 +787,24 @@
         }
       }
     },
-    "Restart Required" : {
+    "Log Out or Restart" : {
       "comment" : "Alert title asking the user to restart the Mac",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要重启"
+            "value" : "注销或重启后生效"
           }
         }
       }
     },
-    "Restart your Mac to apply this change." : {
+    "Log out or restart your Mac to apply this change." : {
       "comment" : "Alert message asking the user to restart the Mac",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请重启 Mac 以使更改生效。"
+            "value" : "注销或重启 Mac 后生效。"
           }
         }
       }
