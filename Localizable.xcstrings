@@ -98,17 +98,6 @@
         }
       }
     },
-    "Can not update the transparency indicator: %@" : {
-      "comment" : "Log entry when the transparency indicator operation failed",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法修改透明度指示器：%@"
-          }
-        }
-      }
-    },
     "Cannot enable: that shortcut is still used by another enabled action. Change one of the shortcuts or disable the other action first." : {
       "comment" : "Shortcut conflict alert message when enabling a feature",
       "localizations" : {
@@ -382,17 +371,6 @@
         }
       }
     },
-    "Hid the transparency indicator." : {
-      "comment" : "Log entry after hiding the transparency indicator",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已隐藏透明度指示器。"
-          }
-        }
-      }
-    },
     "Hide Desktop." : {
       "comment" : "Command: hide the desktop icons",
       "localizations" : {
@@ -400,28 +378,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐藏桌面。"
-          }
-        }
-      }
-    },
-    "Hide Transparency Indicator" : {
-      "comment" : "Button to hide the macOS transparency indicator",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "隐藏透明度指示器"
-          }
-        }
-      }
-    },
-    "Hides the blue indicator that appears when an app controls another app. Takes effect after you log out or restart the Mac." : {
-      "comment" : "Toggle subtitle explaining the transparency indicator",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "隐藏 App 控制其他 App 时出现在菜单栏的蓝色指示器。注销或重启 Mac 后才会生效。"
           }
         }
       }
@@ -646,17 +602,6 @@
         }
       }
     },
-    "Operation Failed" : {
-      "comment" : "Alert title when the advanced operation failed",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "操作失败"
-          }
-        }
-      }
-    },
     "Operation timeout" : {
       "comment" : "Shell operation takes too long time.",
       "localizations" : {
@@ -787,28 +732,6 @@
         }
       }
     },
-    "Log Out or Restart" : {
-      "comment" : "Alert title asking the user to restart the Mac",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "注销或重启后生效"
-          }
-        }
-      }
-    },
-    "Log out or restart your Mac to apply this change." : {
-      "comment" : "Alert message asking the user to restart the Mac",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "注销或重启 Mac 后生效。"
-          }
-        }
-      }
-    },
     "restarted" : {
       "comment" : "Log action: an app was restarted",
       "localizations" : {
@@ -816,17 +739,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已重启"
-          }
-        }
-      }
-    },
-    "Restored the transparency indicator." : {
-      "comment" : "Log entry after restoring the transparency indicator",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已恢复透明度指示器。"
           }
         }
       }
@@ -962,17 +874,6 @@
         }
       }
     },
-    "The administrator password was not accepted, or the change could not be applied." : {
-      "comment" : "Alert message when the advanced operation failed",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "管理员密码未通过，或更改未能应用。"
-          }
-        }
-      }
-    },
     "This deletes every log entry and cannot be undone." : {
       "comment" : "Clear logs confirmation message",
       "localizations" : {
@@ -980,17 +881,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这将删除全部日志记录，且无法撤销。"
-          }
-        }
-      }
-    },
-    "This feature requires macOS 27.3 or later." : {
-      "comment" : "Advanced section footer when the system is too old",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此功能需要 macOS 27.3 或更高版本。"
           }
         }
       }
@@ -1035,6 +925,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "透明度指示器"
+          }
+        }
+      }
+    },
+    "Starting with macOS 27.3, the menu bar keeps an activity indicator while an app controls another app through System & App Protection Override. It can’t be removed, but it can be moved, and it folds away with the other icons when the menu bar runs out of room. A menu bar hider is the simplest way to keep it out of sight." : {
+      "comment" : "Advanced section explaining the macOS 27.3 transparency indicator",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 macOS 27.3 开始，只要有 App 通过「系统与 App 保护覆盖」控制其他 App，菜单栏就会常驻一个活动指示。它不能被移除，但位置可以随意移动，菜单栏排不下时也会和其他图标一起折叠起来——想让它不挡路，用一款菜单栏折叠工具是最省事的办法。"
+          }
+        }
+      }
+    },
+    "Recommended:" : {
+      "comment" : "Label before the recommended menu bar hider link",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐工具："
           }
         }
       }
