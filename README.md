@@ -36,6 +36,12 @@ bar while applying only the rules that you enable.
   keyboard shortcuts for display sleep (which locks the screen when a password is
   required) and sleep monitoring. The menu bar icon switches to an HDR badge while
   the display's HDR mode is on.
+- **Advanced tab.** Guidance for the macOS 27.3 transparency indicator — the menu
+  bar activity pill shown while an app controls another app through System & App
+  Protection Override. The indicator cannot be removed, but it can be moved and
+  folds away with the other icons when the menu bar runs out of room; the tab
+  recommends a menu bar hider such as [Hidden](https://github.com/consolelabs/hidden)
+  to keep it out of sight.
 - **Menu bar popover.** Open rules and logs from the menu bar icon, with display
   appearance, update, and quit actions in the same compact panel.
 - **Notifications and logs.** Optionally receive a local notification when a rule
